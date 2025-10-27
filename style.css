@@ -5,7 +5,7 @@
 }
 
 html {
-  scroll-behavior: auto; /* GSAP handles smooth scrolling */
+  scroll-behavior: smooth;
   overflow-x: hidden;
   /* Hide scrollbar for all browsers */
   scrollbar-width: none; /* Firefox */
@@ -250,7 +250,7 @@ body {
     transparent 70%
   );
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
 }
 
@@ -267,7 +267,7 @@ body {
     rgba(255, 255, 255, 0.3) 50%,
     transparent 100%
   );
-  transition: left 0.6s ease;
+  transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
 }
 
@@ -548,7 +548,7 @@ body {
   border-radius: 25px;
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .detail-row:hover {
@@ -647,7 +647,7 @@ body {
   font-weight: 900;
   border-radius: 50px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   text-transform: uppercase;
   letter-spacing: 2px;
   font-family: "Josefin Sans", sans-serif;
@@ -659,6 +659,8 @@ body {
   gap: 0.7rem;
   position: relative;
   overflow: hidden;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .register-btn::before {
@@ -686,7 +688,7 @@ body {
 
 .btn-arrow {
   font-size: 1.3rem;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   z-index: 1;
 }
@@ -831,7 +833,7 @@ body {
   background: #fafafa;
   color: #1a1a1a;
   font-family: "Manrope", sans-serif;
-  transition: all 0.3s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .form-group input:focus {
@@ -872,7 +874,7 @@ body {
   background: #fafafa;
   border: 3px solid rgba(0, 0, 0, 0.1);
   border-radius: 15px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .radio-card input[type="radio"]:checked + .radio-content {

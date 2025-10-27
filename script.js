@@ -7,132 +7,130 @@ document.addEventListener("DOMContentLoaded", function () {
   // Register ScrollTrigger plugin
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
-  // Configure GSAP for optimal performance
+  // Configure GSAP for buttery smooth performance
   gsap.config({
     nullTargetWarn: false,
     force3D: true,
   });
 
+  // Set default ease for ultra-smooth animations
+  gsap.defaults({
+    ease: "power2.out",
+    duration: 0.6,
+  });
+
   // Configure ScrollTrigger for ultra-smooth scrolling
   ScrollTrigger.config({
     limitCallbacks: true,
-    syncInterval: 50,
+    syncInterval: 16, // 60fps
+    ignoreMobileResize: true,
   });
 
   // Enable smooth scrolling normalization
   ScrollTrigger.normalizeScroll({
     allowNestedScroll: true,
     lockAxis: false,
-    momentum: (self) => Math.min(3, self.velocityY / 1000),
+    type: "touch,wheel,pointer",
   });
 
   // ===================================
   // HERO SECTION ANIMATIONS
   // ===================================
 
-  // Animate hero left section
-  gsap.from(".hero-left", {
-    duration: 1.2,
-    x: -100,
-    opacity: 0,
-    ease: "power3.out",
-  });
+  // Animate hero left section - smooth and quick
+  gsap.fromTo(
+    ".hero-left",
+    { x: -50, opacity: 0 },
+    { duration: 0.8, x: 0, opacity: 1, ease: "power2.out" }
+  );
 
-  // Animate hero logo with scale and rotation
-  gsap.from(".hero-l-image img", {
-    duration: 1.5,
-    scale: 0.8,
-    rotation: -15,
-    opacity: 0,
-    ease: "elastic.out(1, 0.5)",
-    delay: 0.3,
-  });
+  // Animate hero logo with smooth scale
+  gsap.fromTo(
+    ".hero-l-image img",
+    { scale: 0.95, opacity: 0 },
+    { duration: 1, scale: 1, opacity: 1, ease: "power2.out", delay: 0.15 }
+  );
 
   // Animate hero text
-  gsap.from(".hero-l-txt h2", {
-    duration: 1,
-    y: 50,
-    opacity: 0,
-    stagger: 0.2,
-    ease: "back.out(1.7)",
-    delay: 0.5,
-  });
+  gsap.fromTo(
+    ".hero-l-txt h2",
+    { y: 20, opacity: 0 },
+    {
+      duration: 0.6,
+      y: 0,
+      opacity: 1,
+      stagger: 0.1,
+      ease: "power2.out",
+      delay: 0.3,
+    }
+  );
 
-  // Hero right section - no entrance animations, static display
+  // Hero right section
+  gsap.fromTo(
+    ".hero-right img",
+    { scale: 0.97, opacity: 0 },
+    { duration: 0.8, scale: 1, opacity: 1, ease: "power2.out", stagger: 0.15 }
+  );
 
   // ===================================
   // MARQUEE SECTION ANIMATIONS
   // ===================================
 
-  gsap.from(".marquee-one", {
-    scrollTrigger: {
-      trigger: ".marquee-section",
-      start: "top 80%",
-      toggleActions: "play none none none",
-    },
-    duration: 1,
-    x: -100,
-    opacity: 0,
-    ease: "power2.out",
-  });
+  gsap.fromTo(
+    ".marquee-one",
+    { x: -50, opacity: 0 },
+    {
+      scrollTrigger: {
+        trigger: ".marquee-section",
+        start: "top 85%",
+        toggleActions: "play none none none",
+        once: true,
+      },
+      duration: 0.6,
+      x: 0,
+      opacity: 1,
+      ease: "power2.out",
+    }
+  );
 
-  gsap.from(".marquee-two", {
-    scrollTrigger: {
-      trigger: ".marquee-section",
-      start: "top 80%",
-      toggleActions: "play none none none",
-    },
-    duration: 1,
-    x: 100,
-    opacity: 0,
-    ease: "power2.out",
-    delay: 0.2,
-  });
+  gsap.fromTo(
+    ".marquee-two",
+    { x: 50, opacity: 0 },
+    {
+      scrollTrigger: {
+        trigger: ".marquee-section",
+        start: "top 85%",
+        toggleActions: "play none none none",
+        once: true,
+      },
+      duration: 0.6,
+      x: 0,
+      opacity: 1,
+      ease: "power2.out",
+      delay: 0.1,
+    }
+  );
 
   // ===================================
   // REGISTRATION HEADING ANIMATION
   // ===================================
 
-  gsap.from(".registration-heading", {
-    scrollTrigger: {
-      trigger: ".registration-heading",
-      start: "top 85%",
-      toggleActions: "play none none none",
-    },
-    duration: 1.2,
-    scale: 0.5,
-    opacity: 0,
-    rotation: -10,
-    ease: "back.out(2)",
-  });
-
-  // Split text animation for heading
-  const heading = document.querySelector(".registration-heading");
-  if (heading) {
-    const text = heading.textContent;
-    heading.innerHTML = text
-      .split("")
-      .map((char) =>
-        char === "\n"
-          ? "<br>"
-          : `<span class="char">${char === " " ? "&nbsp;" : char}</span>`
-      )
-      .join("");
-
-    gsap.from(".registration-heading .char", {
+  gsap.fromTo(
+    ".registration-heading",
+    { y: 30, opacity: 0 },
+    {
       scrollTrigger: {
         trigger: ".registration-heading",
-        start: "top 85%",
+        start: "top 90%",
+        toggleActions: "play none none none",
+        once: true,
       },
-      duration: 0.8,
-      opacity: 0,
-      y: 50,
-      rotationX: -90,
-      stagger: 0.03,
-      ease: "back.out(1.7)",
-      delay: 0.3,
-    });
-  }
+      duration: 0.7,
+      y: 0,
+      opacity: 1,
+      ease: "power2.out",
+    }
+  );
 
   // ===================================
   // EVENT CARDS ANIMATIONS
@@ -141,109 +139,75 @@ document.addEventListener("DOMContentLoaded", function () {
   const eventCards = document.querySelectorAll(".category-box");
 
   eventCards.forEach((card, index) => {
-    // Entrance animation with scroll trigger
-    gsap.from(card, {
-      scrollTrigger: {
-        trigger: card,
-        start: "top 85%",
-        toggleActions: "play none none none",
+    // Entrance animation - smooth and quick, ensuring visibility
+    gsap.fromTo(
+      card,
+      {
+        y: 30,
+        opacity: 0,
       },
-      duration: 1,
-      y: 100,
-      opacity: 0,
-      scale: 0.8,
-      rotation: index % 2 === 0 ? -5 : 5,
-      ease: "power3.out",
-      delay: (index % 4) * 0.1,
-    });
-
-    // Hover animations for cards
-    card.addEventListener("mouseenter", () => {
-      gsap.to(card, {
-        duration: 0.4,
-        scale: 1.05,
-        y: -10,
-        boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
-        ease: "power2.out",
-      });
-
-      // Animate event icon on hover
-      const icon = card.querySelector(".event-icon");
-      gsap.to(icon, {
+      {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 90%",
+          toggleActions: "play none none none",
+          once: true,
+        },
         duration: 0.6,
-        rotation: 360,
-        scale: 1.2,
-        ease: "back.out(2)",
-      });
-
-      // Animate button arrow on hover
-      const arrow = card.querySelector(".btn-arrow");
-      gsap.to(arrow, {
-        duration: 0.3,
-        x: 5,
+        y: 0,
+        opacity: 1,
         ease: "power2.out",
-      });
+        delay: (index % 4) * 0.05,
+      }
+    );
+
+    // Simplified hover for performance - using CSS primarily
+    card.addEventListener("mouseenter", () => {
+      const icon = card.querySelector(".event-icon");
+      if (icon) {
+        gsap.to(icon, {
+          duration: 0.3,
+          scale: 1.1,
+          ease: "power2.out",
+        });
+      }
     });
 
     card.addEventListener("mouseleave", () => {
-      gsap.to(card, {
-        duration: 0.4,
-        scale: 1,
-        y: 0,
-        boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
-        ease: "power2.inOut",
-      });
-
       const icon = card.querySelector(".event-icon");
-      gsap.to(icon, {
-        duration: 0.4,
-        rotation: 0,
-        scale: 1,
-        ease: "power2.inOut",
-      });
-
-      const arrow = card.querySelector(".btn-arrow");
-      gsap.to(arrow, {
-        duration: 0.3,
-        x: 0,
-        ease: "power2.inOut",
-      });
+      if (icon) {
+        gsap.to(icon, {
+          duration: 0.3,
+          scale: 1,
+          ease: "power2.inOut",
+        });
+      }
     });
 
-    // Animate card details on scroll
+    // Animate card details - ensure they become visible
     const details = card.querySelectorAll(".detail-row");
-    details.forEach((detail, i) => {
-      gsap.from(detail, {
-        scrollTrigger: {
-          trigger: card,
-          start: "top 80%",
-          toggleActions: "play none none none",
+    if (details.length > 0) {
+      gsap.fromTo(
+        details,
+        {
+          x: -15,
+          opacity: 0,
         },
-        duration: 0.6,
-        x: -30,
-        opacity: 0,
-        ease: "power2.out",
-        delay: 0.3 + i * 0.1,
-      });
-    });
-
-    // Button hover effect
-    const button = card.querySelector(".register-btn");
-    button.addEventListener("mouseenter", () => {
-      gsap.to(button, {
-        duration: 0.3,
-        scale: 1.05,
-        ease: "power2.out",
-      });
-    });
-
-    button.addEventListener("mouseleave", () => {
-      gsap.to(button, {
-        duration: 0.3,
-        scale: 1,
-        ease: "power2.inOut",
-      });
-    });
+        {
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+          duration: 0.4,
+          x: 0,
+          opacity: 1,
+          stagger: 0.05,
+          ease: "power2.out",
+        }
+      );
+    }
   });
 
   // ===================================
