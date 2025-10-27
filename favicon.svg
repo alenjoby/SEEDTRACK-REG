@@ -1,0 +1,35 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="32" cy="32" r="32" fill="#000000"/>
+  
+  <!-- Inner Circle with gradient -->
+  <circle cx="32" cy="32" r="28" fill="url(#gradient1)"/>
+  
+  <!-- Trophy/Award Icon -->
+  <g transform="translate(16, 14)">
+    <!-- Trophy Cup -->
+    <path d="M8 10 L8 6 L24 6 L24 10 Q24 18 16 18 Q8 18 8 10Z" fill="#FFD700" stroke="#FFA500" stroke-width="1.5"/>
+    
+    <!-- Trophy Handles -->
+    <path d="M6 8 Q2 8 2 12 Q2 14 4 14" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+    <path d="M26 8 Q30 8 30 12 Q30 14 28 14" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+    
+    <!-- Trophy Base -->
+    <rect x="12" y="18" width="8" height="4" rx="1" fill="#FFA500"/>
+    <rect x="10" y="22" width="12" height="3" rx="1" fill="#FFD700"/>
+    
+    <!-- Star on Trophy -->
+    <path d="M16 10 L17 13 L20 13 L18 15 L19 18 L16 16 L13 18 L14 15 L12 13 L15 13 Z" fill="#FFF" opacity="0.9"/>
+    
+    <!-- "S" Letter in center -->
+    <text x="16" y="32" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFD700" text-anchor="middle">S</text>
+  </g>
+  
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>
